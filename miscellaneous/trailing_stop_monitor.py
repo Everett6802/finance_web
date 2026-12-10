@@ -5,10 +5,12 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from taishin_sdk import TaishinSDK
 
-CERT_PATH = "/tmp/taishin_cert/taishin.pfx"
+# CERT_PATH = "/tmp/taishin_cert/taishin.pfx"
+CERT_FOLDER_PATH = os.environ["CONTAINER_CERT_PATH"]
 
 def main():
-    if not Path(CERT_PATH).is_file():
+    TAISHIN_CERT_PATH = f"{CERT_FOLDER_PATH}/taishin.pfx"  # "/tmp/taishin_cert/taishin.pfx"
+    if not Path(TAISHIN_CERT_PATH).is_file():
         raise FileNotFoundError("Certificate not found")
 
     sdk = TaishinSDK()
@@ -18,7 +20,7 @@ def main():
     accounts = sdk.login(
         os.environ["TS_USER_ID"],
         os.environ["TS_PASSWORD"],
-        CERT_PATH,    
+        TAISHIN_CERT_PATH,    
         os.environ["TS_CERT_PASSWORD"],
     )
 
